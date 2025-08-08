@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  agriculture-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./data/agriculture_app.db
+      - SECRET_KEY=agriculture_advisory_secret_key_development
+      - DEBUG=true
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8000
+    volumes:
+      - ./data:/app/data
+      - .:/app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Optional: Add PostgreSQL for production-like testing
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: agriculture_db
+      POSTGRES_USER: agriculture_user
+      POSTGRES_PASSWORD: agriculture_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

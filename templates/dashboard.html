@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌾 Agriculture Advisory App</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌾 Agriculture Advisory App</h1>
+            <p class="greeting">👨‍🌾 Hello, {{ farmer_name }}! What would you like help with today?</p>
+        </header>
+
+        <main class="main">
+            <!-- Quick Question Form -->
+            <section class="quick-question">
+                <h2>Ask a Quick Question</h2>
+                <form action="/ask-form" method="post" class="question-form">
+                    <div class="form-group">
+                        <label for="farmer_name">Your Name:</label>
+                        <input type="text" id="farmer_name" name="farmer_name" value="{{ farmer_name }}" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="question">Your Question:</label>
+                        <textarea id="question" name="question" placeholder="Type your agriculture question here..." rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category (Optional):</label>
+                        <select id="category" name="category">
+                            <option value="">Auto-detect category</option>
+                            {% for category in categories %}
+                            <option value="{{ category.id }}">{{ category.icon }} {{ category.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="ask-btn">Get Answer</button>
+                </form>
+            </section>
+
+            <!-- Categories Section -->
+            <section class="categories">
+                <h2>✅ Choose a category or ask a question</h2>
+                <div class="category-grid">
+                    {% for category in categories %}
+                    <div class="category-card" onclick="showCategoryQuestions('{{ category.id }}')">
+                        <div class="category-icon">{{ category.icon }}</div>
+                        <h3>{{ category.name }}</h3>
+                        <p>{{ category.description }}</p>
+                        <div class="category-examples" id="examples-{{ category.id }}" style="display: none;">
+                            <h4>Example Questions:</h4>
+                            <ul>
+                                {% for question in category.example_questions %}
+                                <li onclick="askQuestion('{{ question }}', '{{ category.id }}')">{{ question }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <!-- Recent Questions -->
+            <section class="recent-questions">
+                <h2>💡 Popular Questions</h2>
+                <div class="questions-list">
+                    <div class="question-item" onclick="askQuestion('What crops should I plant this season?', 'crop')">
+                        <span class="question-icon">🌱</span>
+                        <span>What crops should I plant this season?</span>
+                    </div>
+                    <div class="question-item" onclick="askQuestion('How do I know if my soil needs fertilizer?', 'soil')">
+                        <span class="question-icon">🧪</span>
+                        <span>How do I know if my soil needs fertilizer?</span>
+                    </div>
+                    <div class="question-item" onclick="askQuestion('What are the current market rates for wheat?', 'market')">
+                        <span class="question-icon">🏷</span>
+                        <span>What are the current market rates for wheat?</span>
+                    </div>
+                    <div class="question-item" onclick="askQuestion('How can I protect my crops from pests naturally?', 'pest')">
+                        <span class="question-icon">🐛</span>
+                        <span>How can I protect my crops from pests naturally?</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Built with ❤️ for farmers worldwide | 🌾 Agriculture Advisory App</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+    "agriculture_knowledge": {
+        "weather_patterns": {
+            "monsoon_seasons": {
+                "south_west_monsoon": "June to September",
+                "north_east_monsoon": "October to December",
+                "pre_monsoon": "March to May",
+                "post_monsoon": "January to February"
+            },
+            "crop_calendars": {
+                "kharif": "Sown: June-July, Harvested: October-November",
+                "rabi": "Sown: October-December, Harvested: March-May",
+                "zaid": "Sown: March-April, Harvested: June-July"
+            }
+        },
+        "common_crops": {
+            "cereals": ["rice", "wheat", "maize", "barley", "millets"],
+            "pulses": ["chickpea", "lentil", "pigeon pea", "black gram"],
+            "oilseeds": ["groundnut", "sesame", "mustard", "sunflower"],
+            "vegetables": ["tomato", "onion", "potato", "cabbage", "cauliflower"],
+            "fruits": ["mango", "banana", "citrus", "guava", "papaya"],
+            "cash_crops": ["cotton", "sugarcane", "jute", "tobacco"]
+        }
+    }
+}

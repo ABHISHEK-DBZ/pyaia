@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Answer - Agriculture Advisory App</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌾 <a href="/" style="text-decoration: none; color: inherit;">Agriculture Advisory App</a></h1>
+            <p class="greeting">Answer for {{ farmer_name }}</p>
+        </header>
+
+        <main class="main">
+            <!-- Question Display -->
+            <section class="question-display">
+                <h2>Your Question</h2>
+                <div class="question-card">
+                    <p class="question-text">{{ question }}</p>
+                    <span class="category-badge">{{ category.title() }}</span>
+                </div>
+            </section>
+
+            <!-- Answer Display -->
+            <section class="answer-display">
+                <h2>🤖 AI Advisor Response</h2>
+                <div class="answer-card">
+                    <div class="answer-text">{{ answer }}</div>
+                </div>
+            </section>
+
+            <!-- Related Questions -->
+            {% if related_questions %}
+            <section class="related-questions">
+                <h2>💡 Related Questions You Might Ask</h2>
+                <div class="related-list">
+                    {% for related_q in related_questions %}
+                    <div class="related-item" onclick="askQuestion('{{ related_q }}')">
+                        <span class="related-icon">❓</span>
+                        <span>{{ related_q }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+
+            <!-- Ask Another Question -->
+            <section class="ask-another">
+                <h2>Ask Another Question</h2>
+                <form action="/ask-form" method="post" class="question-form">
+                    <input type="hidden" name="farmer_name" value="{{ farmer_name }}">
+                    <div class="form-group">
+                        <textarea name="question" placeholder="Ask another question..." rows="3" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="ask-btn">Get Answer</button>
+                        <a href="/" class="back-btn">Back to Dashboard</a>
+                    </div>
+                </form>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Built with ❤️ for farmers worldwide | 🌾 Agriculture Advisory App</p>
+        </footer>
+    </div>
+
+    <script>
+        function askQuestion(question, category = '') {
+            const form = document.createElement('form');
+            form.method = 'post';
+            form.action = '/ask-form';
+            
+            const questionInput = document.createElement('input');
+            questionInput.type = 'hidden';
+            questionInput.name = 'question';
+            questionInput.value = question;
+            
+            const farmerInput = document.createElement('input');
+            farmerInput.type = 'hidden';
+            farmerInput.name = 'farmer_name';
+            farmerInput.value = '{{ farmer_name }}';
+            
+            const categoryInput = document.createElement('input');
+            categoryInput.type = 'hidden';
+            categoryInput.name = 'category';
+            categoryInput.value = category;
+            
+            form.appendChild(questionInput);
+            form.appendChild(farmerInput);
+            form.appendChild(categoryInput);
+            
+            document.body.appendChild(form);
+            form.submit();
+        }
+    </script>
+</body>
+</html>
